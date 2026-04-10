@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-[#0a0a0a] text-white overflow-hidden; font-family: 'Inter', system-ui, sans-serif; }
+  ::-webkit-scrollbar { width: 0px; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+  }
+  .glass-hover {
+    @apply glass transition-all duration-200;
+  }
+  .glass-hover:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.14);
+  }
+  .btn-primary {
+    @apply bg-white text-black font-bold rounded-2xl px-6 py-3.5 text-sm
+           active:scale-95 transition-all duration-150 cursor-pointer
+           hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply glass text-white/70 font-medium rounded-2xl px-5 py-3.5 text-sm
+           active:scale-95 transition-all duration-150 cursor-pointer
+           hover:text-white;
+  }
+  .input-base {
+    @apply glass rounded-2xl px-4 py-3.5 text-white placeholder-white/20
+           outline-none focus:border-white/30 transition-all duration-200
+           text-sm w-full;
+  }
+  .section-pill {
+    @apply flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold
+           transition-all duration-150 cursor-pointer active:scale-95;
+  }
+  .nav-btn {
+    @apply flex flex-col items-center gap-1 py-3 flex-1 text-[10px] font-medium
+           text-white/30 transition-all duration-200 relative;
+  }
+  .nav-btn.active { @apply text-white; }
+}
